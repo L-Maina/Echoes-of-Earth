@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Echoes of Earth — A nature and wildlife conservation showcase dedicated to protecting biodiversity and preserving ecosystems worldwide.">
+  <meta name="theme-color" content="#1B3B2B">
+  <title>Echoes of Earth — Nature &amp; Wildlife Conservation</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS CUSTOM PROPERTIES ===== */
+    :root {
+      --clr-primary: #1B3B2B;
+      --clr-bg: #F4F1EA;
+      --clr-text: #222222;
+      --clr-accent: #2E7D32;
+      --clr-accent-hover: #1B5E20;
+      --clr-white: #FFFFFF;
+      --clr-light-green: #E8F5E9;
+      --clr-card-shadow: rgba(27, 59, 43, 0.12);
+      --clr-nav-bg: rgba(27, 59, 43, 0.97);
+      --clr-overlay: rgba(27, 59, 43, 0.65);
+
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --fs-hero: clamp(2.2rem, 5vw, 4rem);
+      --fs-h2: clamp(1.6rem, 3.5vw, 2.4rem);
+      --fs-h3: clamp(1.15rem, 2vw, 1.4rem);
+      --fs-body: clamp(0.95rem, 1.2vw, 1.05rem);
+      --fs-small: clamp(0.8rem, 1vw, 0.9rem);
+
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2.5rem;
+      --spacing-xl: 4rem;
+      --spacing-2xl: 6rem;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+
+      --transition: 0.3s ease;
+      --shadow-card: 0 4px 20px var(--clr-card-shadow);
+      --shadow-btn: 0 4px 14px rgba(46, 125, 50, 0.35);
+      --shadow-btn-hover: 0 6px 22px rgba(46, 125, 50, 0.5);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      color: var(--clr-text);
+      background-color: var(--clr-bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--clr-accent);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--clr-accent-hover);
+    }
+
+    /* ===== KEYFRAME ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .animate-scale-in {
+      opacity: 0;
+      animation: scaleIn 0.7s ease forwards;
+    }
+
+    /* Staggered delays */
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+
+    /* ===== SKIP LINK (Accessibility) ===== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--spacing-sm);
+      background: var(--clr-accent);
+      color: var(--clr-white);
+      padding: var(--spacing-xs) var(--spacing-sm);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 10000;
+      transition: top var(--transition);
+    }
+
+    .skip-link:focus {
+      top: var(--spacing-sm);
+      outline: 3px solid var(--clr-white);
+      outline-offset: 2px;
+    }
+
+    /* ===== STICKY NAVIGATION ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--clr-nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: slideDown 0.5s ease forwards;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--clr-white);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--clr-accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: var(--fs-small);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.4rem 0;
+      position: relative;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--clr-accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--clr-white);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus::after {
+      width: 100%;
+    }
+
+    .nav-links a:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    /* Hamburger Toggle */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--clr-white);
+      border-radius: 2px;
+      transition: all var(--transition);
+      transform-origin: center;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .hamburger:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--clr-primary);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(27, 59, 43, 0.5) 0%,
+        rgba(27, 59, 43, 0.75) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-hero);
+      font-weight: 800;
+      color: var(--clr-white);
+      line-height: 1.15;
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto var(--spacing-lg);
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--clr-accent);
+      color: var(--clr-white);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: all var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: var(--clr-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn-hover);
+      color: var(--clr-white);
+    }
+
+    .hero-cta:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .hero-cta:focus-visible {
+      outline: 3px solid var(--clr-white);
+      outline-offset: 3px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: fadeIn 1s ease 1.2s forwards;
+      opacity: 0;
+    }
+
+    .hero-scroll a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: var(--fs-small);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color var(--transition);
+    }
+
+    .hero-scroll a:hover {
+      color: var(--clr-white);
+    }
+
+    .hero-scroll svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      60% { transform: translateY(-3px); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: var(--spacing-2xl) var(--spacing-md);
+    }
+
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .section-header h2 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      color: var(--clr-primary);
+      margin-bottom: var(--spacing-xs);
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      font-size: var(--fs-body);
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--clr-accent);
+      border: none;
+      border-radius: 2px;
+      margin: var(--spacing-sm) auto 0;
+    }
+
+    /* ===== ABOUT / MISSION SECTION ===== */
+    .about {
+      background: var(--clr-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-image-wrapper img {
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .about-image-wrapper:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-text h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h3);
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .about-text p {
+      margin-bottom: var(--spacing-sm);
+      color: #444;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-md);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: var(--spacing-sm);
+      background: var(--clr-light-green);
+      border-radius: var(--radius-md);
+    }
+
+    .stat-card .stat-number {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--clr-accent);
+      display: block;
+    }
+
+    .stat-card .stat-label {
+      font-size: var(--fs-small);
+      color: var(--clr-text);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+
+    /* ===== WILDLIFE GALLERY ===== */
+    .wildlife {
+      background: var(--clr-bg);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .gallery-card {
+      background: var(--clr-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 30px var(--clr-card-shadow);
+    }
+
+    .gallery-card-img {
+      overflow: hidden;
+      height: 240px;
+    }
+
+    .gallery-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-card:hover .gallery-card-img img {
+      transform: scale(1.07);
+    }
+
+    .gallery-card-body {
+      padding: var(--spacing-md);
+    }
+
+    .gallery-card-body h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h3);
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .gallery-card-body p {
+      font-size: var(--fs-small);
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .card-tag {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      background: var(--clr-light-green);
+      color: var(--clr-accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: 20px;
+      margin-top: 0.6rem;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    .video-section {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+    }
+
+    .video-section .section-header h2 {
+      color: var(--clr-white);
+    }
+
+    .video-section .section-header p {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .video-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      background: #000;
+    }
+
+    .video-caption {
+      text-align: center;
+      margin-top: var(--spacing-sm);
+      font-size: var(--fs-small);
+      color: rgba(255, 255, 255, 0.6);
+      font-style: italic;
+    }
+
+    /* ===== CONSERVATION EFFORTS (ARTICLES) ===== */
+    .conservation {
+      background: var(--clr-white);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--spacing-lg);
+    }
+
+    .article-card {
+      padding: var(--spacing-md);
+      border-left: 4px solid var(--clr-accent);
+      background: var(--clr-light-green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: var(--spacing-md);
+      transition: transform var(--transition);
+    }
+
+    .article-card:hover {
+      transform: translateX(4px);
+    }
+
+    .article-card h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h3);
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .article-card p {
+      font-size: var(--fs-small);
+      color: #555;
+      line-height: 1.65;
+    }
+
+    .article-card time {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--clr-accent);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Aside */
+    .conservation-aside {
+      position: sticky;
+      top: 90px;
+      align-self: start;
+    }
+
+    .aside-box {
+      background: var(--clr-primary);
+      color: var(--clr-white);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .aside-box h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h3);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .aside-box p {
+      font-size: var(--fs-small);
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .aside-box .btn {
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background: var(--clr-accent);
+      color: var(--clr-white);
+      font-weight: 600;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: all var(--transition);
+    }
+
+    .aside-box .btn:hover {
+      background: var(--clr-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn-hover);
+      color: var(--clr-white);
+    }
+
+    .aside-box .btn:focus-visible {
+      outline: 3px solid var(--clr-white);
+      outline-offset: 3px;
+    }
+
+    .quick-facts {
+      margin-top: var(--spacing-md);
+      background: var(--clr-light-green);
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+    }
+
+    .quick-facts h3 {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--clr-primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .quick-facts ul {
+      list-style: none;
+    }
+
+    .quick-facts li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(46, 125, 50, 0.12);
+      font-size: var(--fs-small);
+      color: #444;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .quick-facts li:last-child {
+      border-bottom: none;
+    }
+
+    .quick-facts li::before {
+      content: '\2714';
+      color: var(--clr-accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ===== CALL TO ACTION ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--clr-accent) 0%, #1B5E20 100%);
+      text-align: center;
+      color: var(--clr-white);
+    }
+
+    .cta h2 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .cta p {
+      max-width: 550px;
+      margin: 0 auto var(--spacing-md);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .cta .btn-secondary {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background: var(--clr-white);
+      color: var(--clr-accent);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .cta .btn-secondary:hover {
+      background: var(--clr-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      color: var(--clr-accent);
+    }
+
+    .cta .btn-secondary:focus-visible {
+      outline: 3px solid var(--clr-white);
+      outline-offset: 3px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--clr-primary);
+      color: rgba(255, 255, 255, 0.8);
+      padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--spacing-lg);
+      padding-bottom: var(--spacing-lg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand .nav-logo {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .footer-brand p {
+      font-size: var(--fs-small);
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 320px;
+      line-height: 1.65;
+    }
+
+    .footer-col h3 {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--clr-white);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-col a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: var(--fs-small);
+      transition: color var(--transition);
+    }
+
+    .footer-col a:hover {
+      color: var(--clr-accent);
+    }
+
+    .footer-col a:focus-visible {
+      outline: 1px solid var(--clr-accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: var(--spacing-md) auto 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ===== SCROLL-TRIGGERED VISIBILITY ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--clr-nav-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--spacing-lg);
+        transition: right var(--transition);
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.05rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .conservation-aside {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-brand p {
+        max-width: 100%;
+      }
+
+      section {
+        padding: var(--spacing-xl) var(--spacing-sm);
+      }
+
+      .section-container {
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xs);
+      }
+
+      .nav-container {
+        padding: 0 var(--spacing-sm);
+      }
+    }
+
+    /* ===== MOBILE NAV OVERLAY ===== */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+    }
+
+    .nav-overlay.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===== STICKY NAVIGATION ===== -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" aria-label="Echoes of Earth — Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        Echoes of Earth
+      </a>
+
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="#about" role="menuitem">About</a></li>
+        <li role="none"><a href="#wildlife" role="menuitem">Wildlife</a></li>
+        <li role="none"><a href="#video" role="menuitem">Watch</a></li>
+        <li role="none"><a href="#conservation" role="menuitem">Conservation</a></li>
+        <li role="none"><a href="#cta" role="menuitem">Take Action</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <header class="hero" role="banner">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80&auto=format&fit=crop" alt="" loading="eager">
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="animate-fade-in-up">Echoes of Earth</h1>
+      <p class="animate-fade-in-up delay-1">Discover the beauty of our natural world and join the movement to protect it for generations to come.</p>
+      <a href="#about" class="hero-cta animate-fade-in-up delay-2">
+        Explore Our Mission
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <a href="#about">
+        <span>Scroll Down</span>
+        <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content" role="main">
+
+    <!-- ABOUT / MISSION SECTION -->
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <h2 id="about-heading">Our Mission</h2>
+          <p>Protecting biodiversity and preserving ecosystems through education, research, and direct action.</p>
+          <hr class="section-divider">
+        </div>
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal">
+            <img
+              src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=800&q=80&auto=format&fit=crop"
+              alt="Sunlight streaming through a lush green forest canopy, illuminating mossy tree trunks and fern-covered ground"
+              loading="lazy"
+              width="800"
+              height="600"
+            >
+          </div>
+          <div class="about-text reveal">
+            <h3>Why Conservation Matters</h3>
+            <p>
+              Every species on Earth plays a vital role in the intricate web of life. From the smallest pollinator to the largest predator, each organism contributes to ecosystem stability, food security, and the health of our planet. Yet, human activities such as deforestation, pollution, and climate change threaten millions of species with extinction.
+            </p>
+            <p>
+              At Echoes of Earth, we believe that awareness is the first step toward change. Through compelling storytelling, scientific research, and community-driven initiatives, we strive to inspire a global movement that values nature as a fundamental pillar of human existence.
+            </p>
+            <div class="about-stats">
+              <div class="stat-card">
+                <span class="stat-number">1M+</span>
+                <span class="stat-label">Species at Risk</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">80%</span>
+                <span class="stat-label">Habitat Loss</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Active Projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WILDLIFE GALLERY -->
+    <section id="wildlife" class="wildlife" aria-labelledby="wildlife-heading">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <h2 id="wildlife-heading">Wildlife Gallery</h2>
+          <p>Meet the incredible species we are working to protect in their natural habitats.</p>
+          <hr class="section-divider">
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card reveal">
+            <div class="gallery-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1474511320723-9a56873571b7?w=600&q=80&auto=format&fit=crop"
+                alt="A majestic African elephant walking through golden savanna grass at sunset"
+                loading="lazy"
+                width="600"
+                height="400"
+              >
+            </div>
+            <div class="gallery-card-body">
+              <h3>African Elephant</h3>
+              <p>The largest land animal on Earth, African elephants are keystone species that shape their ecosystems. Their populations have declined dramatically due to poaching and habitat loss.</p>
+              <span class="card-tag">Endangered</span>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <div class="gallery-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?w=600&q=80&auto=format&fit=crop"
+                alt="A vibrant red and green macaw parrot perched on a tropical tree branch in the rainforest"
+                loading="lazy"
+                width="600"
+                height="400"
+              >
+            </div>
+            <div class="gallery-card-body">
+              <h3>Scarlet Macaw</h3>
+              <p>With dazzling plumage spanning over three feet of wingspan, the scarlet macaw is one of the most recognizable birds of the tropical rainforest, threatened by illegal pet trade.</p>
+              <span class="card-tag">Vulnerable</span>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <div class="gallery-card-img">
+              <img
+                src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600&q=80&auto=format&fit=crop"
+                alt="A Bengal tiger resting in tall grass, its orange and black stripes blending with the dappled light"
+                loading="lazy"
+                width="600"
+                height="400"
+              >
+            </div>
+            <div class="gallery-card-body">
+              <h3>Bengal Tiger</h3>
+              <p> fewer than 4,000 Bengal tigers remain in the wild. Protecting their forest habitats is critical to ensuring these iconic apex predators continue to thrive.</p>
+              <span class="card-tag">Endangered</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section id="video" class="video-section" aria-labelledby="video-heading">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <h2 id="video-heading">Witness the Wild</h2>
+          <p>Immerse yourself in the sights and sounds of untouched ecosystems.</p>
+          <hr class="section-divider">
+        </div>
+        <div class="video-wrapper reveal">
+          <video
+            controls
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&q=80&auto=format&fit=crop"
+            aria-label="Nature documentary video showcasing wildlife in their natural habitats"
+          >
+            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            Your browser does not support the HTML5 video element. Please upgrade to a modern browser to view this content.
+          </video>
+        </div>
+        <p class="video-caption reveal">A glimpse into the diverse ecosystems we work to protect every day.</p>
+      </div>
+    </section>
+
+    <!-- CONSERVATION EFFORTS -->
+    <section id="conservation" class="conservation" aria-labelledby="conservation-heading">
+      <div class="section-container">
+        <div class="section-header reveal">
+          <h2 id="conservation-heading">Conservation Efforts</h2>
+          <p>Real stories from the frontlines of environmental protection and species recovery.</p>
+          <hr class="section-divider">
+        </div>
+        <div class="articles-grid">
+          <div class="articles-main">
+            <article class="article-card reveal">
+              <h3>Reforestation in the Amazon Basin</h3>
+              <p>Over the past decade, our reforestation initiative has planted over 2.5 million native trees across degraded sections of the Amazon. By partnering with Indigenous communities, we ensure that restored forest corridors reconnect fragmented habitats, allowing species like the jaguar and harpy eagle to reclaim their ancestral territories. This work not only captures carbon but also rebuilds the complex ecosystem services that millions of people depend upon.</p>
+              <time datetime="2026-06-15">June 15, 2026</time>
+            </article>
+
+            <article class="article-card reveal">
+              <h3>Coral Reef Restoration in the Indian Ocean</h3>
+              <p>Coral reefs support roughly 25% of all marine life, yet warming oceans have devastated these underwater ecosystems. Our marine biologists have pioneered a coral nursery program along the coast of Tanzania, growing resilient coral fragments and transplanting them onto degraded reef structures. Early results show a 60% survival rate, offering hope for reef recovery across the Western Indian Ocean.</p>
+              <time datetime="2026-05-22">May 22, 2026</time>
+            </article>
+
+            <article class="article-card reveal">
+              <h3>Anti-Poaching Technology in East Africa</h3>
+              <p>Using AI-powered camera traps and satellite tracking collars, we have reduced poaching incidents by 73% in key wildlife reserves across Kenya and Tanzania. Real-time data feeds allow ranger teams to intercept threats before they escalate, saving countless elephants, rhinos, and pangolins from the illegal wildlife trade.</p>
+              <time datetime="2026-04-08">April 8, 2026</time>
+            </article>
+          </div>
+
+          <aside class="conservation-aside reveal" aria-label="Sidebar with quick facts and call to action">
+            <div class="aside-box">
+              <h3>Join the Movement</h3>
+              <p>Every action counts. Whether you donate, volunteer, or simply spread the word, you become part of the solution.</p>
+              <button class="btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Involved</button>
+            </div>
+            <div class="quick-facts">
+              <h3>Quick Facts</h3>
+              <ul>
+                <li>Over 1 million species face extinction</li>
+                <li>Forests cover only 31% of land area</li>
+                <li>Oceans absorb 30% of CO2 produced</li>
+                <li>13 million hectares of forest lost annually</li>
+                <li>Only 3% of water is fresh water</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section id="cta" class="cta" aria-labelledby="cta-heading">
+      <div class="section-container reveal">
+        <h2 id="cta-heading">The Planet Needs You Now</h2>
+        <p>Join thousands of conservationists, researchers, and volunteers working to secure a sustainable future for all life on Earth.</p>
+        <button class="btn-secondary" onclick="alert('Thank you for your interest in Echoes of Earth! In a live environment, this would redirect you to our donation or signup page.')">Support Our Work</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" aria-label="Echoes of Earth — Home">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="28" height="28">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+          Echoes of Earth
+        </a>
+        <p>A global conservation initiative dedicated to protecting biodiversity, restoring ecosystems, and inspiring the next generation of environmental stewards.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">Our Mission</a></li>
+          <li><a href="#wildlife">Wildlife Gallery</a></li>
+          <li><a href="#video">Watch</a></li>
+          <li><a href="#conservation">Conservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Partnerships</a></li>
+          <li><a href="#">Research</a></li>
+          <li><a href="#">Press Kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Echoes of Earth. All rights reserved. Built with purpose for the planet.</p>
+    </div>
+  </footer>
+
+  <!-- ===== VANILLA JAVASCRIPT ===== -->
+  <script>
+    // Mobile Hamburger Navigation Toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+
+    function toggleMenu() {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburgerBtn.classList.toggle('active');
+      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      navOverlay.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      hamburgerBtn.classList.remove('active');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      navOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    navOverlay.addEventListener('click', closeMenu);
+
+    // Close menu when a nav link is clicked
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu on Escape key press
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeMenu();
+        hamburgerBtn.focus();
+      }
+    });
+
+    // Scroll-Triggered Reveal Animation using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(function(el) {
+        revealObserver.observe(el);
+      });
+    } else {
+      // Fallback for browsers without IntersectionObserver
+      revealElements.forEach(function(el) {
+        el.classList.add('visible');
+      });
+    }
+
+    // Smooth scroll enhancement for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        var target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Navbar background change on scroll (optional polish)
+    var siteNav = document.querySelector('.site-nav');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 80) {
+        siteNav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+      } else {
+        siteNav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
